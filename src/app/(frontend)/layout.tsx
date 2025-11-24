@@ -1,18 +1,22 @@
 import React from 'react'
-import './styles.css'
+import { Provider } from '@/components/ui/provider'
+import { Container } from '@chakra-ui/react'
 
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  title: 'PTNK Newspaper',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <main>{children}</main>
+        <Provider>
+          <Container as="main" maxW="breakpoint-lg" mx="auto">
+            {children}
+          </Container>
+        </Provider>
       </body>
     </html>
   )
