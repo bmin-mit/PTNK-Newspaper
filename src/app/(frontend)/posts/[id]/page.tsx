@@ -5,12 +5,12 @@ import { User } from '@/payload-types'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Prose } from '@/components/ui/prose'
 
-export default async function PostPage({ params }: { params: { id: string } }) {
+export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
   const post = await (
     await getPayload({ config })
   ).findByID({
     collection: 'posts',
-    id: String(params.id),
+    id: String((await params).id),
   })
   return (
     <Box my="8">
