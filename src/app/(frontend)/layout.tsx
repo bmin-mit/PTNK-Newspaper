@@ -13,7 +13,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <body>
         <Provider>
-          <Container as="main" maxW="breakpoint-lg" mx="auto">
+          <Container as="main" maxW="breakpoint-md" mx="auto">
             {children}
           </Container>
         </Provider>
